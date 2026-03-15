@@ -13,7 +13,7 @@ function App() {
     setLoading(true);
 
     try {
-      const res = await axios.get(`http://localhost:5000/api/stock/${symbol}`);
+      const res = await axios.get(`https://stocksai-614n.onrender.com/api/stock/${symbol}`);
       setData(res.data.prices);
       setAnalysis(res.data);
     } catch {
@@ -23,7 +23,7 @@ function App() {
     }
 
     try {
-      const pred = await axios.get(`http://localhost:5000/api/predict/${symbol}`);
+      const pred = await axios.get(`https://stocksai-614n.onrender.com/api/predict/${symbol}`);
       setPrediction(pred.data.predicted_price);
     } catch {
       // Keep dashboard usable even if prediction API is temporarily unavailable.
